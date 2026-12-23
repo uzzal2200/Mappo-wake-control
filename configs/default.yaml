@@ -1,0 +1,108 @@
+# Paper configuration (Tables 4 and 5 of the manuscript). Presets override this file.
+seed: 0
+n_seeds: 5
+device: auto            # auto | cpu | cuda
+
+floris:
+  config: configs/floris_nrel5mw.yaml
+  rotor_D: 126.0
+  spacing_D: 7.0
+  rated_power_mw: 5.0
+  grid_points_train: 2  # rotor-grid points per axis while training (speed)
+  grid_points_eval: 3   # rotor-grid points per axis for all reported numbers
+
+env:
+  episode_steps: 600    # 10 s control step -> 100 min
+  n_envs: 64
+  k_neighbors: 4
+  neighbor_range_D: 10.0
+  max_yaw: 30.0
+  d_yaw: 3.0            # +-3 deg per step  (0.3 deg/s)
+  d_pitch: 2.0
+  pitch_min: -2.0
+  pitch_max: 90.0
+  action_ema: 0.6
+
+reward:                 # Eq. (13)-(17)
+  lambda_load: 0.05
+  lambda_wake: 0.10
+  lambda_smooth: 0.02
+  power_scale: 10.0     # implementation detail: rescales r_power so it is not swamped by the penalties
+  wake_phases: [1, 2]   # phases in which the centre-line heuristic is active
+
+ppo:                    # Table 5
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip: 0.2
+  epochs: 15
+  minibatches: 4
+  rollout_steps: 128
+  lr_actor: 3.0e-4
+  lr_critic: 1.0e-3
+  entropy_coef: 0.01
+  value_coef: 0.5
+  max_grad_norm: 0.5
+  actor_hidden: 256
+  critic_hidden: 512
+  msg_dim: 64
+
+offpolicy:              # DQN / DDPG / TD3 baselines
+  buffer: 200000
+  batch: 256
+  hidden: 256
+  lr: 3.0e-4
+  tau: 0.005
+  updates_per_step: 1
+  warmup: 2000
+  expl_noise: 0.2
+  policy_delay: 2
+  dqn_bins: 11
+  eps_start: 1.0
+  eps_end: 0.05
+
+curriculum:             # Section 5.3
+  enabled: true
+  tau: 2.0              # % validation gain needed to advance
+  eval_every: 10        # iterations
+  n_val: 16
+  phases:
+    - {name: P1, farm: [1, 3], min_episodes: 1000,  max_episodes: 10000, wind: p1}
+    - {name: P2, farm: [3, 3], min_episodes: 2000,  max_episodes: 20000, wind: p2}
+    - {name: P3, farm: [5, 5], min_episodes: 3000,  max_episodes: 30000, wind: p3}
+    - {name: P4, farm: [5, 5], min_episodes: 40000, max_episodes: 40000, wind: p4}
+
+wind:                   # Section 6 / Table 4
+  weibull_k: 2.1
+  weibull_lambda: 9.3
+  ws_min: 3.0
+  ws_max: 25.0
+  rose: [[0.60, 235.0, 6.0], [0.25, 280.0, 4.0], [0.15, 0.0, 0.0]]   # (weight, mean dir [deg], kappa); kappa=0 -> uniform
+  ti_test: [0.03, 0.15]
+  ti_train: [0.05, 0.12]
+  dir_sigma_p2: 10.0
+  layout_offset_deg: 35.0   # farm columns are aligned with the dominant SW (235 deg) lobe: model direction = rose direction + 35 deg
+
+# Synthetic stand-ins for the Hornsea One 2021/22/23 summary statistics (replace with real SCADA via --inflow-csv)
+inflow:
+  n_samples: 144        # one day of 10-min slots per evaluation series
+  years:
+    2021: {k: 2.10, lam: 9.30, rose: [[0.60, 235.0, 6.0], [0.25, 280.0, 4.0], [0.15, 0.0, 0.0]]}
+    2022: {k: 2.15, lam: 9.45, rose: [[0.58, 237.0, 5.5], [0.27, 278.0, 4.0], [0.15, 0.0, 0.0]]}
+    2023: {k: 2.05, lam: 8.90, rose: [[0.55, 240.0, 5.0], [0.30, 276.0, 4.0], [0.15, 0.0, 0.0]]}
+
+eval:
+  n_test: 500
+  n_val: 100
+  settle_steps: 40
+  batch: 25
+  dyn_steps: 60
+  dyn_envs: 4
+  ou_sigma: 1.0         # deg / step wind-direction noise for the YAI protocol
+  aligned_tol: 15.0     # deg from a grid axis
+  mpc_maxiter: 20       # SLSQP iterations per start (two starts: +8 and -8 deg)
+  n_per_sector: 4
+  n_per_ti: 8
+  scal_sizes: [9, 16, 25, 36, 49]
+  n_scal: 20            # test conditions per farm size in the scalability study
+
+methods: [dqn, ddpg, td3, ippo, mappo_nocur, mappo]

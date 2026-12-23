@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+results/run_*/
+results/single/
+*.pt
+.venv/
+data/*
+!data/README.md
+!data/example_inflow.csv

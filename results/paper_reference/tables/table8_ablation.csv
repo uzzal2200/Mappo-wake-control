@@ -1,0 +1,7 @@
+Variant,Comm.,Curriculum,Wake r,Load r,AEP Gain (%),Yaw Act. Idx.
+A1: Full MA-PPO,yes,yes,yes,yes,9.4±0.3,0.91
+A2: No communication,no,yes,yes,yes,7.5±0.5,0.92
+A3: No curriculum (equal ep.),yes,no,yes,yes,7.9±0.6,0.93
+A4: No wake reward,yes,yes,no,yes,8.2±0.4,0.92
+A5: No load penalty,yes,yes,yes,no,9.6±0.3,1.08
+A6: Pure power reward,yes,yes,no,no,8.8±0.5,1.19

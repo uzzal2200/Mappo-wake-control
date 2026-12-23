@@ -1,0 +1,4 @@
+Scenario,AEP gain (%),GWh/yr,GBP M/yr,NPV (GBP M)
+Low (field-inspired),3.5,138,8.3,117
+Medium (2023 inflow),5.2,205,12.3,173
+High (sim. upper),9.4,371,22.2,313

@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wake-marl"
+version = "1.0.0"
+description = "Multi-agent PPO for wind-farm wake steering (FLORIS v3.4)"
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy", "pandas", "matplotlib", "pyyaml", "torch", "floris==3.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

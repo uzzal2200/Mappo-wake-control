@@ -1,0 +1,8 @@
+Wind speed (m/s),Weight (%),Greedy,TD3,IPPO,MA-PPO
+3-5 (cut-in),5.0,0.0,2.1,2.8,3.6
+5-8 (partial),30.0,0.0,5.8,7.2,10.8
+8-11 (peak wake),48.0,0.0,6.9,8.1,12.1
+11-15 (transition),12.0,0.0,0.8,1.2,1.8
+15-25 (rated),5.0,0.0,0.0,0.0,0.0
+Weighted sum,100.0,0.0,5.25,6.33,9.44
+Overall (reported),100.0,0.0,6.1,6.8,9.4

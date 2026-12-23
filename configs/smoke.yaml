@@ -1,0 +1,15 @@
+# CI / sanity preset: finishes in a few minutes. Numbers are meaningless; it only proves the pipeline runs.
+n_seeds: 1
+env: {episode_steps: 12, n_envs: 4}
+ppo: {rollout_steps: 12, epochs: 2, minibatches: 2}
+offpolicy: {warmup: 100, buffer: 5000, batch: 64}
+curriculum:
+  eval_every: 2
+  n_val: 4
+  phases:
+    - {name: P1, farm: [1, 3], min_episodes: 8,  max_episodes: 16, wind: p1}
+    - {name: P2, farm: [3, 3], min_episodes: 8,  max_episodes: 16, wind: p2}
+    - {name: P3, farm: [5, 5], min_episodes: 8,  max_episodes: 16, wind: p3}
+    - {name: P4, farm: [5, 5], min_episodes: 24, max_episodes: 24, wind: p4}
+inflow: {n_samples: 8}
+eval: {n_test: 8, n_val: 8, settle_steps: 10, batch: 8, dyn_steps: 10, dyn_envs: 2, mpc_maxiter: 4, n_per_sector: 1, n_per_ti: 1, n_scal: 4, scal_sizes: [9, 16, 25]}

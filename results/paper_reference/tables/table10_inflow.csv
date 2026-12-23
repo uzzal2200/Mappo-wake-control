@@ -1,0 +1,5 @@
+Metric,Greedy,FLORIS-MPC,IPPO,MA-PPO (inflow),MA-PPO (Weibull sim.)
+AEP Gain (%),0.0,6.3,3.8±0.7,5.2±0.6,9.4±0.3
+Power variability (std MW),18.4,15.2,16.8,14.9,14.2
+Yaw Activity Index,1.00,1.12,0.91,0.88,0.91
+Capacity factor delta,0.000,+0.028,+0.017,+0.023,+0.042

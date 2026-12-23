@@ -1,0 +1,13 @@
+name: mappo-wake
+channels: [conda-forge, pytorch]
+dependencies:
+  - python=3.11
+  - pip
+  - pytorch
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - pyyaml
+  - pip:
+      - floris==3.4
